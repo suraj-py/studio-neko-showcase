@@ -184,7 +184,6 @@ function Hero() {
               [Lock, "Fixed Price Projects"],
             ].map(([Icon, label], i) => (
               <div key={i} className="flex items-center gap-2 rounded-xl border border-border bg-card/50 px-3 py-2.5">
-                {/* @ts-expect-error icon component */}
                 <Icon className="h-4 w-4 text-teal shrink-0" />
                 <span className="text-muted-foreground truncate">{label as string}</span>
               </div>
@@ -500,7 +499,6 @@ function Contact() {
             ].map(([Icon, val], i) => (
               <div key={i} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5">
                 <div className="h-10 w-10 rounded-xl bg-teal/10 grid place-items-center text-teal">
-                  {/* @ts-expect-error icon */}
                   <Icon className="h-5 w-5" />
                 </div>
                 <span className="text-sm">{val as string}</span>
