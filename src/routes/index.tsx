@@ -602,7 +602,7 @@ function Home() {
   useReveal();
   return (
     <div className="min-h-screen">
-      <Nav />
+      <SiteNav />
       <main>
         <Hero />
         <Services />
@@ -614,7 +614,7 @@ function Home() {
         <Contact />
         <SeoContent />
       </main>
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }
