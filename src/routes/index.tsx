@@ -512,42 +512,8 @@ function Field({ label, name, type = "text", textarea = false, required = false 
   );
 }
 
-function Footer() {
-  return (
-    <footer className="border-t border-border mt-10">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-14">
-        <div className="grid md:grid-cols-2 gap-8">
-          <div>
-            <div className="flex items-center gap-2">
-              <CatLogo className="h-7 w-7 text-teal" />
-              <span className="font-display text-lg font-bold">Studio Neko</span>
-            </div>
-            <p className="mt-3 text-sm text-muted-foreground max-w-sm">
-              A Mumbai-based software agency building digital products for ambitious businesses.
-            </p>
-          </div>
-          <div className="flex md:justify-end items-start gap-6">
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {["Services", "Work", "Process", "Pricing", "Privacy Policy", "Terms"].map((l) => (
-                <a key={l} href="#" className="text-muted-foreground hover:text-foreground transition">{l}</a>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground">© 2026 Studio Neko. All rights reserved. Made with ☕ in Mumbai.</p>
-          <div className="flex items-center gap-2">
-            {[Linkedin, Twitter, Github, Instagram].map((Icon, i) => (
-              <a key={i} href="#" aria-label="social" className="h-9 w-9 rounded-full border border-border grid place-items-center text-muted-foreground hover:text-teal hover:border-teal/40 transition">
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-}
+
+
 
 function SeoContent() {
   return (
