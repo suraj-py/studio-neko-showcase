@@ -1,32 +1,67 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
-  Globe, Smartphone, Code2, Workflow, MapPin, Zap, MessageCircle,
-  Lock, Check, Star, ArrowRight,
-  UtensilsCrossed, ShoppingBag, Stethoscope, Building2, Truck, Briefcase,
-  Mail, Phone, ArrowUpRight,
+  Globe,
+  Smartphone,
+  Code2,
+  Workflow,
+  MapPin,
+  Zap,
+  MessageCircle,
+  Lock,
+  Check,
+  Star,
+  ArrowRight,
+  UtensilsCrossed,
+  ShoppingBag,
+  Stethoscope,
+  Building2,
+  Truck,
+  Briefcase,
+  Mail,
+  Phone,
+  ArrowUpRight,
 } from "lucide-react";
 import { SiteNav, SiteFooter } from "@/components/site-chrome";
+import emailjs from "@emailjs/browser";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Website Development Company in Mumbai | Studio Neko — Web & Mobile App Development" },
-      { name: "description", content: "Studio Neko is a leading website development company in Mumbai offering custom website, mobile app, ecommerce and software development services for businesses across India and worldwide." },
-      { name: "keywords", content: "website development company, website development company in mumbai, best website development company in mumbai, ecommerce website development company in mumbai, custom website development company, wordpress website development company, mobile app development company, custom mobile app development company, healthcare mobile app development company, web and mobile app development company, best mobile app development company in mumbai, mobile app development company in india, software development agency, custom software development agency, software development agencies in new york, software development agencies in india" },
+      {
+        title: "Website Development Company in Mumbai | Studio Neko — Web & Mobile App Development",
+      },
+      {
+        name: "description",
+        content:
+          "Studio Neko is a leading website development company in Mumbai offering custom website, mobile app, ecommerce and software development services for businesses across India and worldwide.",
+      },
+      {
+        name: "keywords",
+        content:
+          "website development company, website development company in mumbai, best website development company in mumbai, ecommerce website development company in mumbai, custom website development company, wordpress website development company, mobile app development company, custom mobile app development company, healthcare mobile app development company, web and mobile app development company, best mobile app development company in mumbai, mobile app development company in india, software development agency, custom software development agency, software development agencies in new york, software development agencies in india",
+      },
       { name: "author", content: "Studio Neko" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "geo.region", content: "IN-MH" },
       { name: "geo.placename", content: "Mumbai" },
       { property: "og:title", content: "Website Development Company in Mumbai | Studio Neko" },
-      { property: "og:description", content: "Custom website development, mobile app development and software solutions from a top Mumbai-based agency. Ecommerce, WordPress, healthcare apps and more." },
+      {
+        property: "og:description",
+        content:
+          "Custom website development, mobile app development and software solutions from a top Mumbai-based agency. Ecommerce, WordPress, healthcare apps and more.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
       { property: "og:site_name", content: "Studio Neko" },
       { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Website Development Company in Mumbai | Studio Neko" },
-      { name: "twitter:description", content: "Custom website, mobile app and software development from Mumbai. Serving clients in India, New York and worldwide." },
+      {
+        name: "twitter:description",
+        content:
+          "Custom website, mobile app and software development from Mumbai. Serving clients in India, New York and worldwide.",
+      },
     ],
     links: [{ rel: "canonical", href: "/" }],
     scripts: [
@@ -73,15 +108,12 @@ function useReveal() {
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 }
-
-
-
 
 function HeroVisual() {
   return (
@@ -94,7 +126,7 @@ function HeroVisual() {
           <div className="h-2.5 w-2.5 rounded-full bg-green-400/70" />
         </div>
         <pre className="text-[11px] leading-relaxed text-muted-foreground font-mono overflow-hidden">
-{`const neko = await build({
+          {`const neko = await build({
   product: "your idea",
   team: "studio-neko",
   city: "Mumbai",
@@ -146,13 +178,20 @@ function Hero() {
             We build software that <span className="text-teal italic">grows</span> your business.
           </h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-xl">
-            Studio Neko is a Mumbai-based software agency building custom apps, websites, and digital tools for businesses that want to grow.
+            Studio Neko is a Mumbai-based software agency building custom apps, websites, and
+            digital tools for businesses that want to grow.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-teal px-5 py-3 text-sm font-semibold text-teal-foreground hover:opacity-90 transition">
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full bg-teal px-5 py-3 text-sm font-semibold text-teal-foreground hover:opacity-90 transition"
+            >
               Book a Free Discovery Call <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="#work" className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-3 text-sm font-semibold text-foreground hover:bg-card transition">
+            <a
+              href="#work"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-3 text-sm font-semibold text-foreground hover:bg-card transition"
+            >
               See Our Work
             </a>
           </div>
@@ -163,7 +202,10 @@ function Hero() {
               [MessageCircle, "Free Discovery Call"],
               [Lock, "Fixed Price Projects"],
             ].map(([Icon, label], i) => (
-              <div key={i} className="flex items-center gap-2 rounded-xl border border-border bg-card/50 px-3 py-2.5">
+              <div
+                key={i}
+                className="flex items-center gap-2 rounded-xl border border-border bg-card/50 px-3 py-2.5"
+              >
                 <Icon className="h-4 w-4 text-teal shrink-0" />
                 <span className="text-muted-foreground truncate">{label as string}</span>
               </div>
@@ -188,10 +230,26 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 function Services() {
   const items = [
-    { icon: Globe, title: "Website Development", desc: "Fast, beautiful websites and e-commerce stores that convert visitors into customers." },
-    { icon: Smartphone, title: "Mobile Apps", desc: "iOS and Android apps your customers will actually use every day." },
-    { icon: Code2, title: "Custom Software", desc: "Tailored business tools that replace manual work and save your team hours every week." },
-    { icon: Workflow, title: "Business Automation", desc: "Connect your systems, automate your workflows, and free your team for what matters." },
+    {
+      icon: Globe,
+      title: "Website Development",
+      desc: "Fast, beautiful websites and e-commerce stores that convert visitors into customers.",
+    },
+    {
+      icon: Smartphone,
+      title: "Mobile Apps",
+      desc: "iOS and Android apps your customers will actually use every day.",
+    },
+    {
+      icon: Code2,
+      title: "Custom Software",
+      desc: "Tailored business tools that replace manual work and save your team hours every week.",
+    },
+    {
+      icon: Workflow,
+      title: "Business Automation",
+      desc: "Connect your systems, automate your workflows, and free your team for what matters.",
+    },
   ];
   return (
     <section id="services" className="py-24 sm:py-32">
@@ -204,7 +262,10 @@ function Services() {
         </div>
         <div className="mt-14 grid sm:grid-cols-2 gap-5">
           {items.map(({ icon: Icon, title, desc }, i) => (
-            <div key={i} className="reveal group relative overflow-hidden rounded-3xl border border-border bg-card p-8 transition hover:border-teal/40 hover:-translate-y-1 duration-300">
+            <div
+              key={i}
+              className="reveal group relative overflow-hidden rounded-3xl border border-border bg-card p-8 transition hover:border-teal/40 hover:-translate-y-1 duration-300"
+            >
               <div className="absolute -top-20 -right-20 h-48 w-48 rounded-full bg-teal/0 group-hover:bg-teal/10 blur-3xl transition-all duration-500" />
               <div className="relative">
                 <div className="h-12 w-12 rounded-2xl bg-teal/10 grid place-items-center text-teal">
@@ -236,13 +297,18 @@ function Industries() {
   return (
     <section className="py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 text-center">
-        <h2 className="reveal font-display text-4xl sm:text-5xl font-bold tracking-tight">We know your industry.</h2>
+        <h2 className="reveal font-display text-4xl sm:text-5xl font-bold tracking-tight">
+          We know your industry.
+        </h2>
         <p className="reveal mt-4 text-muted-foreground max-w-2xl mx-auto">
           We've built for businesses across Mumbai — from Bandra to BKC to Navi Mumbai.
         </p>
         <div className="reveal mt-10 flex flex-wrap justify-center gap-3">
           {items.map(([Icon, label]) => (
-            <div key={label} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm hover:border-teal/40 transition">
+            <div
+              key={label}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm hover:border-teal/40 transition"
+            >
               <Icon className="h-4 w-4 text-teal" />
               {label}
             </div>
@@ -256,8 +322,16 @@ function Industries() {
 function Process() {
   const steps = [
     { n: "01", t: "Discovery Call", d: "Free 30-min call to understand your business and goals." },
-    { n: "02", t: "Proposal & Scope", d: "Clear quote with timeline, cost, and deliverables. No hidden fees." },
-    { n: "03", t: "Design & Build", d: "Weekly updates and demos. You see progress every step of the way." },
+    {
+      n: "02",
+      t: "Proposal & Scope",
+      d: "Clear quote with timeline, cost, and deliverables. No hidden fees.",
+    },
+    {
+      n: "03",
+      t: "Design & Build",
+      d: "Weekly updates and demos. You see progress every step of the way.",
+    },
     { n: "04", t: "Launch & Support", d: "We go live together and stay with you after launch." },
   ];
   return (
@@ -293,7 +367,10 @@ function ProjectArt({ variant }: { variant: number }) {
     "linear-gradient(135deg, oklch(0.55 0.15 150 / 0.35), oklch(0.78 0.13 195 / 0.30))",
   ];
   return (
-    <div className="relative h-52 overflow-hidden rounded-2xl border border-border" style={{ background: arts[variant] }}>
+    <div
+      className="relative h-52 overflow-hidden rounded-2xl border border-border"
+      style={{ background: arts[variant] }}
+    >
       <div className="absolute inset-0 grid-bg opacity-40" />
       <div className="absolute inset-6 rounded-xl border border-white/15 bg-background/30 backdrop-blur-sm" />
       <div className="absolute top-10 left-10 h-2 w-20 rounded-full bg-white/30" />
@@ -304,9 +381,21 @@ function ProjectArt({ variant }: { variant: number }) {
 
 function Work() {
   const projects = [
-    { t: "Restaurant Ordering System", d: "Built an online ordering and table booking platform for a Mumbai café. Launched in 5 weeks.", tags: ["#WebApp", "#React", "#Payments"] },
-    { t: "Clinic Appointment App", d: "Mobile app for a Mumbai clinic to manage appointments, reminders, and patient records.", tags: ["#MobileApp", "#ReactNative", "#Healthcare"] },
-    { t: "Inventory Management Tool", d: "Custom dashboard for a Mumbai retailer to manage stock, billing, and supplier orders.", tags: ["#CustomSoftware", "#Dashboard", "#Automation"] },
+    {
+      t: "Restaurant Ordering System",
+      d: "Built an online ordering and table booking platform for a Mumbai café. Launched in 5 weeks.",
+      tags: ["#WebApp", "#React", "#Payments"],
+    },
+    {
+      t: "Clinic Appointment App",
+      d: "Mobile app for a Mumbai clinic to manage appointments, reminders, and patient records.",
+      tags: ["#MobileApp", "#ReactNative", "#Healthcare"],
+    },
+    {
+      t: "Inventory Management Tool",
+      d: "Custom dashboard for a Mumbai retailer to manage stock, billing, and supplier orders.",
+      tags: ["#CustomSoftware", "#Dashboard", "#Automation"],
+    },
   ];
   return (
     <section id="work" className="py-24 sm:py-32">
@@ -319,19 +408,26 @@ function Work() {
         </div>
         <div className="mt-14 grid md:grid-cols-3 gap-6">
           {projects.map((p, i) => (
-            <article key={p.t} className="reveal group rounded-3xl border border-border bg-card p-5 hover:border-teal/40 transition">
+            <article
+              key={p.t}
+              className="reveal group rounded-3xl border border-border bg-card p-5 hover:border-teal/40 transition"
+            >
               <ProjectArt variant={i} />
               <h3 className="mt-5 text-lg font-semibold">{p.t}</h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.d}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {p.tags.map((t) => (
-                  <span key={t} className="text-xs text-teal/90 font-mono">{t}</span>
+                  <span key={t} className="text-xs text-teal/90 font-mono">
+                    {t}
+                  </span>
                 ))}
               </div>
             </article>
           ))}
         </div>
-        <p className="reveal mt-8 text-sm text-muted-foreground text-center">More projects available on request.</p>
+        <p className="reveal mt-8 text-sm text-muted-foreground text-center">
+          More projects available on request.
+        </p>
       </div>
     </section>
   );
@@ -339,12 +435,46 @@ function Work() {
 
 function Pricing() {
   const tiers = [
-    { name: "Starter", price: "₹49,999", sub: "Website or Landing Page", popular: false,
-      features: ["Responsive design", "Up to 5 pages", "Contact form", "WhatsApp button", "3 months support"] },
-    { name: "Growth", price: "₹1,49,999", sub: "Web App or Mobile App", popular: true,
-      features: ["Custom features", "Admin dashboard", "API integrations", "User authentication", "6 months support"] },
-    { name: "Enterprise", price: "Custom", sub: "Full Business Platform", popular: false,
-      features: ["End-to-end solution", "Dedicated team", "Priority support", "Ongoing retainer", "SLA guarantee"] },
+    {
+      name: "Starter",
+      price: "₹24,999",
+      sub: "Website or Landing Page",
+      popular: false,
+      features: [
+        "Responsive design",
+        "Up to 5 pages",
+        "Contact form",
+        "WhatsApp button",
+        "3 months support",
+      ],
+    },
+    {
+      name: "Growth",
+      startingFrom: "Starting from",
+      price: "₹49,999",
+      sub: "Web App or Mobile App",
+      popular: true,
+      features: [
+        "Custom features",
+        "Admin dashboard",
+        "API integrations",
+        "User authentication",
+        "6 months support",
+      ],
+    },
+    {
+      name: "Enterprise",
+      price: "Custom",
+      sub: "Full Business Platform",
+      popular: false,
+      features: [
+        "End-to-end solution",
+        "Dedicated team",
+        "Priority support",
+        "Ongoing retainer",
+        "SLA guarantee",
+      ],
+    },
   ];
   return (
     <section id="pricing" className="py-24 sm:py-32">
@@ -359,14 +489,24 @@ function Pricing() {
         </div>
         <div className="mt-14 grid md:grid-cols-3 gap-6 items-stretch">
           {tiers.map((t) => (
-            <div key={t.name} className={`reveal relative rounded-3xl border p-8 flex flex-col ${t.popular ? "border-teal/60 bg-card shadow-[0_0_60px_-20px_oklch(0.78_0.13_195/0.5)]" : "border-border bg-card"}`}>
+            <div
+              key={t.name}
+              className={`reveal relative rounded-3xl border p-8 flex flex-col ${t.popular ? "border-teal/60 bg-card shadow-[0_0_60px_-20px_oklch(0.78_0.13_195/0.5)]" : "border-border bg-card"}`}
+            >
               {t.popular && (
                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-teal px-3 py-1 text-xs font-semibold text-teal-foreground">
                   Most Popular
                 </span>
               )}
-              <h3 className="text-sm font-mono uppercase tracking-widest text-muted-foreground">{t.name}</h3>
-              <div className="mt-4 font-display text-4xl font-bold">{t.price}</div>
+              <h3 className="text-sm font-mono uppercase tracking-widest text-muted-foreground">
+                {t.name}
+              </h3>
+              <div className="mt-4">
+                {t.startingFrom && (
+                  <p className="text-xs text-muted-foreground mb-1">{t.startingFrom}</p>
+                )}
+                <div className="font-display text-4xl font-bold">{t.price}</div>
+              </div>
               <div className="mt-1 text-sm text-muted-foreground">{t.sub}</div>
               <ul className="mt-6 space-y-3 flex-1">
                 {t.features.map((f) => (
@@ -375,14 +515,21 @@ function Pricing() {
                   </li>
                 ))}
               </ul>
-              <a href="#contact" className={`mt-8 inline-flex justify-center items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition ${t.popular ? "bg-teal text-teal-foreground hover:opacity-90" : "border border-border hover:bg-accent"}`}>
+              <a
+                href="#contact"
+                className={`mt-8 inline-flex justify-center items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition ${t.popular ? "bg-teal text-teal-foreground hover:opacity-90" : "border border-border hover:bg-accent"}`}
+              >
                 Get Started <ArrowRight className="h-4 w-4" />
               </a>
             </div>
           ))}
         </div>
         <p className="reveal mt-10 text-center text-sm text-muted-foreground">
-          Not sure which plan fits? <a href="#contact" className="text-teal underline-offset-4 hover:underline">Book a free call</a> and we'll figure it out together.
+          Not sure which plan fits?{" "}
+          <a href="#contact" className="text-teal underline-offset-4 hover:underline">
+            Book a free call
+          </a>{" "}
+          and we'll figure it out together.
         </p>
       </div>
     </section>
@@ -391,9 +538,21 @@ function Pricing() {
 
 function Testimonials() {
   const list = [
-    { q: "The team at Studio Neko understood our business from day one. They built exactly what we needed and delivered on time.", n: "Rahul M.", r: "Restaurant Owner, Bandra" },
-    { q: "Finally a tech team that explains things in plain language. No jargon, no surprises. Very professional.", n: "Priya S.", r: "Clinic Manager, Andheri" },
-    { q: "They turned our manual stock process into a slick dashboard. Saved us hours every week.", n: "Amit K.", r: "Retail Business Owner, Thane" },
+    {
+      q: "The team at Studio Neko understood our business from day one. They built exactly what we needed and delivered on time.",
+      n: "Rahul M.",
+      r: "Restaurant Owner, Bandra",
+    },
+    {
+      q: "Finally a tech team that explains things in plain language. No jargon, no surprises. Very professional.",
+      n: "Priya S.",
+      r: "Clinic Manager, Andheri",
+    },
+    {
+      q: "They turned our manual stock process into a slick dashboard. Saved us hours every week.",
+      n: "Amit K.",
+      r: "Retail Business Owner, Thane",
+    },
   ];
   return (
     <section className="py-24 sm:py-32">
@@ -405,7 +564,9 @@ function Testimonials() {
           {list.map((t) => (
             <figure key={t.n} className="reveal rounded-3xl border border-border bg-card p-7">
               <div className="flex gap-0.5 text-teal">
-                {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-current" />
+                ))}
               </div>
               <blockquote className="mt-5 text-foreground leading-relaxed">"{t.q}"</blockquote>
               <figcaption className="mt-6 pt-5 border-t border-border">
@@ -425,11 +586,29 @@ function Testimonials() {
 
 function Contact() {
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
-    formRef.current?.reset();
+
+    if (!formRef.current) return;
+    setLoading(true);
+    try {
+      await emailjs.sendForm(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+      );
+
+      setSent(true);
+      formRef.current.reset();
+    } catch (error) {
+      console.error(error);
+      alert("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
   return (
     <section id="contact" className="py-24 sm:py-32">
@@ -439,7 +618,8 @@ function Contact() {
             Let's build something <span className="text-teal italic">great</span> together.
           </h2>
           <p className="mt-4 text-muted-foreground text-lg">
-            Book a free 30-minute discovery call — no commitment, no pressure. Just a conversation about what you want to build.
+            Book a free 30-minute discovery call — no commitment, no pressure. Just a conversation
+            about what you want to build.
           </p>
         </div>
         <div className="mt-14 grid lg:grid-cols-5 gap-8">
@@ -451,7 +631,12 @@ function Contact() {
                 </div>
                 <h3 className="mt-5 font-display text-2xl font-bold">Got it. Talk soon.</h3>
                 <p className="mt-2 text-muted-foreground">We'll get back to you within 24 hours.</p>
-                <button onClick={() => setSent(false)} className="mt-6 text-sm text-teal hover:underline">Send another message</button>
+                <button
+                  onClick={() => setSent(false)}
+                  className="mt-6 text-sm text-teal hover:underline"
+                >
+                  Send another message
+                </button>
               </div>
             ) : (
               <form ref={formRef} onSubmit={onSubmit} className="grid gap-4">
@@ -464,8 +649,12 @@ function Contact() {
                   <Field label="Phone (optional)" name="phone" type="tel" />
                 </div>
                 <Field label="What do you want to build?" name="message" textarea required />
-                <button type="submit" className="mt-2 inline-flex justify-center items-center gap-2 rounded-full bg-teal px-5 py-3.5 text-sm font-semibold text-teal-foreground hover:opacity-90 transition">
-                  Send message <ArrowRight className="h-4 w-4" />
+                <button
+                  type="submit"
+                  className="mt-2 inline-flex justify-center items-center gap-2 rounded-full bg-teal px-5 py-3.5 text-sm font-semibold text-teal-foreground hover:opacity-90 transition"
+                  disabled={loading}
+                >
+                  {loading ? "Sending..." : "Send message"} <ArrowRight className="h-4 w-4" />
                 </button>
               </form>
             )}
@@ -473,11 +662,14 @@ function Contact() {
           <aside className="reveal lg:col-span-2 space-y-3">
             {[
               [Mail, "hello@studioneko.in"],
-              [Phone, "+91 98XXX XXXXX"],
+              [Phone, "+91 7208189180"],
               [MapPin, "Mumbai, Maharashtra"],
               [MessageCircle, "Available on WhatsApp"],
             ].map(([Icon, val], i) => (
-              <div key={i} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5">
+              <div
+                key={i}
+                className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5"
+              >
                 <div className="h-10 w-10 rounded-xl bg-teal/10 grid place-items-center text-teal">
                   <Icon className="h-5 w-5" />
                 </div>
@@ -495,12 +687,27 @@ function Contact() {
   );
 }
 
-function Field({ label, name, type = "text", textarea = false, required = false }:
-  { label: string; name: string; type?: string; textarea?: boolean; required?: boolean }) {
-  const cls = "w-full rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition";
+function Field({
+  label,
+  name,
+  type = "text",
+  textarea = false,
+  required = false,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  textarea?: boolean;
+  required?: boolean;
+}) {
+  const cls =
+    "w-full rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition";
   return (
     <label className="block">
-      <span className="text-xs font-medium text-muted-foreground">{label}{required && " *"}</span>
+      <span className="text-xs font-medium text-muted-foreground">
+        {label}
+        {required && " *"}
+      </span>
       <div className="mt-1.5">
         {textarea ? (
           <textarea name={name} required={required} rows={4} className={cls} />
@@ -511,9 +718,6 @@ function Field({ label, name, type = "text", textarea = false, required = false 
     </label>
   );
 }
-
-
-
 
 function SeoContent() {
   return (
@@ -527,9 +731,10 @@ function SeoContent() {
           designs, engineers and ships digital products for founders, growing brands and
           enterprises. As a <strong>custom website development company</strong>, we treat every
           engagement as a partnership — starting with your business goals, then translating them
-          into fast, reliable and beautifully designed software. From single-page marketing sites
-          to multi-country ecommerce platforms, we are the <strong>best website development
-          company</strong> to work with when you need craft, clarity and speed under one roof.
+          into fast, reliable and beautifully designed software. From single-page marketing sites to
+          multi-country ecommerce platforms, we are the{" "}
+          <strong>best website development company</strong> to work with when you need craft,
+          clarity and speed under one roof.
         </p>
         <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
           End-to-end Website and Mobile App Development
@@ -539,8 +744,8 @@ function SeoContent() {
           full <strong>web and mobile app development company</strong>. Our team of designers and
           engineers delivers pixel-perfect responsive websites, headless CMS builds, and native-
           feeling mobile experiences on iOS and Android. As a{" "}
-          <strong>mobile app development company</strong> we ship products that feel native,
-          launch fast and scale confidently. Whether you need a{" "}
+          <strong>mobile app development company</strong> we ship products that feel native, launch
+          fast and scale confidently. Whether you need a{" "}
           <strong>custom mobile app development company</strong> for a fintech MVP or a
           <strong> healthcare mobile app development company</strong> that understands compliance,
           data privacy and patient experience, we bring the engineering rigor your industry demands.
@@ -554,9 +759,9 @@ function SeoContent() {
           such as Next.js with Stripe or Razorpay. Need editorial flexibility? Our team is a
           seasoned <strong>WordPress website development company</strong>, building bespoke themes,
           custom Gutenberg blocks and performant hosting setups. When off-the-shelf solutions no
-          longer fit, we step in as a <strong>custom software development agency</strong> — designing
-          internal tools, dashboards, automation and APIs that replace spreadsheets and save your
-          team hundreds of hours every month.
+          longer fit, we step in as a <strong>custom software development agency</strong> —
+          designing internal tools, dashboards, automation and APIs that replace spreadsheets and
+          save your team hundreds of hours every month.
         </p>
         <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
           Why Studio Neko Is the Best Website Development Company in Mumbai
@@ -565,33 +770,32 @@ function SeoContent() {
           Mumbai is home to thousands of digital agencies, but very few combine strategic thinking,
           senior engineering and design taste in one team. We consistently rank among the{" "}
           <strong>best mobile app development company in Mumbai</strong> shortlists because we ship
-          measurable outcomes — faster load times, higher conversion, cleaner codebases and
-          products that founders are genuinely proud to demo. We work in transparent sprints,
-          share weekly progress and hand over documentation so your team stays in control long
-          after launch.
+          measurable outcomes — faster load times, higher conversion, cleaner codebases and products
+          that founders are genuinely proud to demo. We work in transparent sprints, share weekly
+          progress and hand over documentation so your team stays in control long after launch.
         </p>
         <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
           A Global Software Development Agency, Rooted in India
         </h3>
         <p>
           While we are proudly based in Mumbai, our clients span continents. We collaborate with
-          startups in Bandra, D2C brands in Delhi and enterprises across Bengaluru, and we are
-          often compared to top <strong>software development agencies in India</strong> and even{" "}
+          startups in Bandra, D2C brands in Delhi and enterprises across Bengaluru, and we are often
+          compared to top <strong>software development agencies in India</strong> and even{" "}
           <strong>software development agencies in New York</strong> for the quality of our
-          delivery. As a lean <strong>software development agency</strong>, we bring senior
-          talent to every project — no juniors hidden behind account managers. That is what makes
-          us stand out as a <strong>mobile app development company in India</strong> that punches
-          well above its weight.
+          delivery. As a lean <strong>software development agency</strong>, we bring senior talent
+          to every project — no juniors hidden behind account managers. That is what makes us stand
+          out as a <strong>mobile app development company in India</strong> that punches well above
+          its weight.
         </p>
         <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
           Let's build something worth shipping
         </h3>
         <p>
           If you are searching for a reliable <strong>website development company</strong>, a
-          scalable <strong>custom software development agency</strong>, or simply the right
-          partner to bring your product idea to life, Studio Neko is ready. Tell us about your
-          project and we will respond with a clear plan, an honest timeline and a fixed price —
-          usually within one working day.
+          scalable <strong>custom software development agency</strong>, or simply the right partner
+          to bring your product idea to life, Studio Neko is ready. Tell us about your project and
+          we will respond with a clear plan, an honest timeline and a fixed price — usually within
+          one working day.
         </p>
       </div>
     </section>
