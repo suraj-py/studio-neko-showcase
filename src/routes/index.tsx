@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
-  Globe, Smartphone, Code2, Workflow, Menu, X, MapPin, Zap, MessageCircle,
-  Lock, Check, Star, Linkedin, Twitter, Github, Instagram, ArrowRight,
+  Globe, Smartphone, Code2, Workflow, MapPin, Zap, MessageCircle,
+  Lock, Check, Star, ArrowRight,
   UtensilsCrossed, ShoppingBag, Stethoscope, Building2, Truck, Briefcase,
   Mail, Phone, ArrowUpRight,
 } from "lucide-react";
+import { SiteNav, SiteFooter } from "@/components/site-chrome";
 
 export const Route = createFileRoute("/")({
   head: () => ({
