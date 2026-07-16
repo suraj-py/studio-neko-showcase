@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
-  Globe, Smartphone, Code2, Workflow, Menu, X, MapPin, Zap, MessageCircle,
-  Lock, Check, Star, Linkedin, Twitter, Github, Instagram, ArrowRight,
+  Globe, Smartphone, Code2, Workflow, MapPin, Zap, MessageCircle,
+  Lock, Check, Star, ArrowRight,
   UtensilsCrossed, ShoppingBag, Stethoscope, Building2, Truck, Briefcase,
   Mail, Phone, ArrowUpRight,
 } from "lucide-react";
+import { SiteNav, SiteFooter } from "@/components/site-chrome";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -79,69 +80,8 @@ function useReveal() {
   }, []);
 }
 
-function CatLogo({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M5 8 L9 14 L9 22 Q9 26 13 26 L19 26 Q23 26 23 22 L23 14 L27 8 L23 12 L9 12 Z" />
-      <circle cx="13" cy="19" r="0.8" fill="currentColor" stroke="none" />
-      <circle cx="19" cy="19" r="0.8" fill="currentColor" stroke="none" />
-      <path d="M15 22 q1 1 2 0" />
-    </svg>
-  );
-}
 
-function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  const links = [
-    ["Services", "#services"],
-    ["Work", "#work"],
-    ["Process", "#process"],
-    ["Pricing", "#pricing"],
-    ["Contact", "#contact"],
-  ] as const;
-  return (
-    <header className={`fixed top-0 inset-x-0 z-50 transition-all ${scrolled ? "glass border-b border-border" : ""}`}>
-      <nav className="mx-auto max-w-7xl px-5 sm:px-8 h-16 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2 text-foreground">
-          <CatLogo className="h-7 w-7 text-teal" />
-          <span className="font-display text-lg font-bold tracking-tight">Studio Neko</span>
-        </a>
-        <div className="hidden md:flex items-center gap-8">
-          {links.map(([l, h]) => (
-            <a key={l} href={h} className="text-sm text-muted-foreground hover:text-foreground transition-colors">{l}</a>
-          ))}
-        </div>
-        <div className="hidden md:block">
-          <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-teal px-4 py-2 text-sm font-semibold text-teal-foreground hover:opacity-90 transition">
-            Book a Free Call <ArrowRight className="h-4 w-4" />
-          </a>
-        </div>
-        <button onClick={() => setOpen((v) => !v)} className="md:hidden p-2 text-foreground" aria-label="Toggle menu">
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
-      </nav>
-      {open && (
-        <div className="md:hidden glass border-t border-border">
-          <div className="px-5 py-4 flex flex-col gap-3">
-            {links.map(([l, h]) => (
-              <a key={l} href={h} onClick={() => setOpen(false)} className="text-foreground py-2">{l}</a>
-            ))}
-            <a href="#contact" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-teal px-4 py-3 text-sm font-semibold text-teal-foreground">
-              Book a Free Call <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-        </div>
-      )}
-    </header>
-  );
-}
+
 
 function HeroVisual() {
   return (
@@ -572,42 +512,8 @@ function Field({ label, name, type = "text", textarea = false, required = false 
   );
 }
 
-function Footer() {
-  return (
-    <footer className="border-t border-border mt-10">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-14">
-        <div className="grid md:grid-cols-2 gap-8">
-          <div>
-            <div className="flex items-center gap-2">
-              <CatLogo className="h-7 w-7 text-teal" />
-              <span className="font-display text-lg font-bold">Studio Neko</span>
-            </div>
-            <p className="mt-3 text-sm text-muted-foreground max-w-sm">
-              A Mumbai-based software agency building digital products for ambitious businesses.
-            </p>
-          </div>
-          <div className="flex md:justify-end items-start gap-6">
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {["Services", "Work", "Process", "Pricing", "Privacy Policy", "Terms"].map((l) => (
-                <a key={l} href="#" className="text-muted-foreground hover:text-foreground transition">{l}</a>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground">© 2026 Studio Neko. All rights reserved. Made with ☕ in Mumbai.</p>
-          <div className="flex items-center gap-2">
-            {[Linkedin, Twitter, Github, Instagram].map((Icon, i) => (
-              <a key={i} href="#" aria-label="social" className="h-9 w-9 rounded-full border border-border grid place-items-center text-muted-foreground hover:text-teal hover:border-teal/40 transition">
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-}
+
+
 
 function SeoContent() {
   return (
@@ -696,7 +602,7 @@ function Home() {
   useReveal();
   return (
     <div className="min-h-screen">
-      <Nav />
+      <SiteNav />
       <main>
         <Hero />
         <Services />
@@ -708,7 +614,7 @@ function Home() {
         <Contact />
         <SeoContent />
       </main>
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }
