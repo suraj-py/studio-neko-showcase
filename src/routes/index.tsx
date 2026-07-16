@@ -609,6 +609,89 @@ function Footer() {
   );
 }
 
+function SeoContent() {
+  return (
+    <section id="about-seo" className="py-24 sm:py-32 border-t border-border/60">
+      <div className="mx-auto max-w-4xl px-5 sm:px-8 space-y-6 text-muted-foreground leading-relaxed">
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground">
+          Studio Neko — A Trusted Website Development Company in Mumbai
+        </h2>
+        <p>
+          Studio Neko is a boutique <strong>website development company in Mumbai</strong> that
+          designs, engineers and ships digital products for founders, growing brands and
+          enterprises. As a <strong>custom website development company</strong>, we treat every
+          engagement as a partnership — starting with your business goals, then translating them
+          into fast, reliable and beautifully designed software. From single-page marketing sites
+          to multi-country ecommerce platforms, we are the <strong>best website development
+          company</strong> to work with when you need craft, clarity and speed under one roof.
+        </p>
+        <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
+          End-to-end Website and Mobile App Development
+        </h3>
+        <p>
+          Modern businesses need more than a brochure site. That is why Studio Neko operates as a
+          full <strong>web and mobile app development company</strong>. Our team of designers and
+          engineers delivers pixel-perfect responsive websites, headless CMS builds, and native-
+          feeling mobile experiences on iOS and Android. As a{" "}
+          <strong>mobile app development company</strong> we ship products that feel native,
+          launch fast and scale confidently. Whether you need a{" "}
+          <strong>custom mobile app development company</strong> for a fintech MVP or a
+          <strong> healthcare mobile app development company</strong> that understands compliance,
+          data privacy and patient experience, we bring the engineering rigor your industry demands.
+        </p>
+        <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
+          Ecommerce, WordPress and Custom Software
+        </h3>
+        <p>
+          Selling online? We are an <strong>ecommerce website development company in Mumbai</strong>{" "}
+          specialising in high-conversion storefronts on Shopify, WooCommerce and headless stacks
+          such as Next.js with Stripe or Razorpay. Need editorial flexibility? Our team is a
+          seasoned <strong>WordPress website development company</strong>, building bespoke themes,
+          custom Gutenberg blocks and performant hosting setups. When off-the-shelf solutions no
+          longer fit, we step in as a <strong>custom software development agency</strong> — designing
+          internal tools, dashboards, automation and APIs that replace spreadsheets and save your
+          team hundreds of hours every month.
+        </p>
+        <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
+          Why Studio Neko Is the Best Website Development Company in Mumbai
+        </h3>
+        <p>
+          Mumbai is home to thousands of digital agencies, but very few combine strategic thinking,
+          senior engineering and design taste in one team. We consistently rank among the{" "}
+          <strong>best mobile app development company in Mumbai</strong> shortlists because we ship
+          measurable outcomes — faster load times, higher conversion, cleaner codebases and
+          products that founders are genuinely proud to demo. We work in transparent sprints,
+          share weekly progress and hand over documentation so your team stays in control long
+          after launch.
+        </p>
+        <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
+          A Global Software Development Agency, Rooted in India
+        </h3>
+        <p>
+          While we are proudly based in Mumbai, our clients span continents. We collaborate with
+          startups in Bandra, D2C brands in Delhi and enterprises across Bengaluru, and we are
+          often compared to top <strong>software development agencies in India</strong> and even{" "}
+          <strong>software development agencies in New York</strong> for the quality of our
+          delivery. As a lean <strong>software development agency</strong>, we bring senior
+          talent to every project — no juniors hidden behind account managers. That is what makes
+          us stand out as a <strong>mobile app development company in India</strong> that punches
+          well above its weight.
+        </p>
+        <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
+          Let's build something worth shipping
+        </h3>
+        <p>
+          If you are searching for a reliable <strong>website development company</strong>, a
+          scalable <strong>custom software development agency</strong>, or simply the right
+          partner to bring your product idea to life, Studio Neko is ready. Tell us about your
+          project and we will respond with a clear plan, an honest timeline and a fixed price —
+          usually within one working day.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   useReveal();
   return (
@@ -623,6 +706,7 @@ function Home() {
         <Pricing />
         <Testimonials />
         <Contact />
+        <SeoContent />
       </main>
       <Footer />
     </div>
