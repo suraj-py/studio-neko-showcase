@@ -10,7 +10,6 @@ import {
   MessageCircle,
   Lock,
   Check,
-  Star,
   ArrowRight,
   UtensilsCrossed,
   ShoppingBag,
@@ -382,19 +381,22 @@ function ProjectArt({ variant }: { variant: number }) {
 function Work() {
   const projects = [
     {
-      t: "Restaurant Ordering System",
-      d: "Built an online ordering and table booking platform for a Mumbai café. Launched in 5 weeks.",
-      tags: ["#WebApp", "#React", "#Payments"],
+      t: "Pharma Manufacturer Website",
+      d: "A concept site for a pharmaceutical manufacturer — certifications, product range, and manufacturing capabilities front and center.",
+      tags: ["#WebApp", "#React", "#B2B"],
+      url: "https://novacurepharma.netlify.app/",
     },
     {
-      t: "Clinic Appointment App",
-      d: "Mobile app for a Mumbai clinic to manage appointments, reminders, and patient records.",
-      tags: ["#MobileApp", "#ReactNative", "#Healthcare"],
+      t: "Gym & Fitness Club Website",
+      d: "A concept site for a fitness club — classes, trainers, and membership info designed to drive sign-ups.",
+      tags: ["#WebApp", "#Marketing", "#Booking"],
+      url: "https://fitnessplanetclub.netlify.app/",
     },
     {
-      t: "Inventory Management Tool",
-      d: "Custom dashboard for a Mumbai retailer to manage stock, billing, and supplier orders.",
-      tags: ["#CustomSoftware", "#Dashboard", "#Automation"],
+      t: "Interior Design Studio Website",
+      d: "A concept site for a premium interior design studio — portfolio-led, built to showcase visual work.",
+      tags: ["#WebApp", "#Design", "#Portfolio"],
+      url: "https://auradesigners.netlify.app/",
     },
   ];
   return (
@@ -406,14 +408,33 @@ function Work() {
             Projects we're <span className="text-teal italic">proud of.</span>
           </h2>
         </div>
-        <div className="mt-14 grid md:grid-cols-3 gap-6">
-          {projects.map((p, i) => (
-            <article
+        <p className="reveal mt-4 text-sm text-muted-foreground max-w-2xl">
+          These are concept builds we created to demonstrate our process and capability — not live
+          client projects (yet). Click any card to view the live demo.
+        </p>
+        <div className="mt-10 grid md:grid-cols-3 gap-6">
+          {projects.map((p) => (
+            <a
               key={p.t}
-              className="reveal group rounded-3xl border border-border bg-card p-5 hover:border-teal/40 transition"
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="reveal group block rounded-3xl border border-border bg-card p-5 hover:border-teal/40 transition"
             >
-              <ProjectArt variant={i} />
-              <h3 className="mt-5 text-lg font-semibold">{p.t}</h3>
+              <div className="relative overflow-hidden rounded-2xl border border-border aspect-[4/3] bg-muted">
+                <img
+                  src={`https://api.microlink.io/?url=${encodeURIComponent(
+                    p.url,
+                  )}&screenshot=true&meta=false&embed=screenshot.url`}
+                  alt={`${p.t} preview`}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top transition group-hover:scale-105"
+                />
+                <span className="absolute top-3 left-3 rounded-full bg-background/90 border border-border px-2.5 py-1 text-[10px] font-mono uppercase tracking-wide text-muted-foreground">
+                  Concept Build
+                </span>
+              </div>
+              <h3 className="mt-5 text-lg font-semibold group-hover:text-teal transition">{p.t}</h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.d}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {p.tags.map((t) => (
@@ -422,11 +443,15 @@ function Work() {
                   </span>
                 ))}
               </div>
-            </article>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-teal">
+                View live demo
+                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+              </span>
+            </a>
           ))}
         </div>
         <p className="reveal mt-8 text-sm text-muted-foreground text-center">
-          More projects available on request.
+          More concept builds available on request.
         </p>
       </div>
     </section>
@@ -536,49 +561,91 @@ function Pricing() {
   );
 }
 
-function Testimonials() {
-  const list = [
+function Faq() {
+  const items = [
     {
-      q: "The team at Studio Neko understood our business from day one. They built exactly what we needed and delivered on time.",
-      n: "Rahul M.",
-      r: "Restaurant Owner, Bandra",
+      q: "How long does a project take?",
+      a: "Most websites launch in 4–6 weeks. Web apps and mobile apps typically take 6–10 weeks depending on scope, discussed upfront in your proposal.",
     },
     {
-      q: "Finally a tech team that explains things in plain language. No jargon, no surprises. Very professional.",
-      n: "Priya S.",
-      r: "Clinic Manager, Andheri",
+      q: "Do you build on WordPress or custom code?",
+      a: "Both. We recommend WordPress for content-heavy sites you'll update often, and custom code (React/Next.js) for apps, dashboards, or anything with custom functionality.",
     },
     {
-      q: "They turned our manual stock process into a slick dashboard. Saved us hours every week.",
-      n: "Amit K.",
-      r: "Retail Business Owner, Thane",
+      q: "What's included in the ₹24,999 Starter plan?",
+      a: "A responsive 5-page website, contact form, WhatsApp integration, and 3 months of post-launch support.",
+    },
+    {
+      q: "Do you offer ongoing maintenance?",
+      a: "Yes — every plan includes a support window, and we offer monthly retainers after that for updates, hosting, and changes.",
+    },
+    {
+      q: "Can I see more of your work?",
+      a: "Absolutely — book a discovery call and we'll walk you through relevant examples for your industry.",
     },
   ];
   return (
-    <section className="py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <h2 className="reveal text-center font-display text-4xl sm:text-5xl font-bold tracking-tight">
-          What our <span className="text-teal italic">clients</span> say.
-        </h2>
-        <div className="mt-14 grid md:grid-cols-3 gap-6">
-          {list.map((t) => (
-            <figure key={t.n} className="reveal rounded-3xl border border-border bg-card p-7">
-              <div className="flex gap-0.5 text-teal">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" />
-                ))}
-              </div>
-              <blockquote className="mt-5 text-foreground leading-relaxed">"{t.q}"</blockquote>
-              <figcaption className="mt-6 pt-5 border-t border-border">
-                <div className="font-semibold text-sm">{t.n}</div>
-                <div className="text-xs text-muted-foreground">{t.r}</div>
-              </figcaption>
-            </figure>
+    <section id="faq" className="py-24 sm:py-32">
+      <div className="mx-auto max-w-3xl px-5 sm:px-8">
+        <div className="reveal text-center">
+          <SectionLabel>FAQ</SectionLabel>
+          <h2 className="mt-4 font-display text-4xl sm:text-5xl font-bold tracking-tight">
+            Frequently asked <span className="text-teal italic">questions.</span>
+          </h2>
+        </div>
+        <div className="mt-14 space-y-4">
+          {items.map((item) => (
+            <div
+              key={item.q}
+              className="reveal rounded-2xl border border-border bg-card p-6 sm:p-7"
+            >
+              <h3 className="font-semibold text-foreground">{item.q}</h3>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{item.a}</p>
+            </div>
           ))}
         </div>
-        <p className="reveal mt-8 text-center text-xs text-muted-foreground/70">
-          Testimonials represent client feedback collected during beta projects.
-        </p>
+      </div>
+    </section>
+  );
+}
+
+function WhyStudioNeko() {
+  return (
+    <section className="py-24 sm:py-32">
+      <div className="mx-auto max-w-4xl px-5 sm:px-8">
+        <div className="reveal text-center max-w-2xl mx-auto">
+          <SectionLabel>Why Studio Neko</SectionLabel>
+          <h2 className="mt-4 font-display text-4xl sm:text-5xl font-bold tracking-tight">
+            A note from the <span className="text-teal italic">founder.</span>
+          </h2>
+        </div>
+        <div className="reveal mt-12 rounded-3xl border border-border bg-card p-8 sm:p-12 space-y-5 text-muted-foreground leading-relaxed">
+          <p>
+            Studio Neko started with a simple frustration: most small businesses in Mumbai get
+            either overpriced agency fluff or unreliable freelancers who disappear mid-project. I
+            wanted to build something in between — senior-level engineering, honest pricing, and
+            someone who actually picks up the phone.
+          </p>
+          <p>
+            I personally work on every project that comes through Studio Neko. No handoffs to junior
+            teams, no surprise scope creep, no jargon. You'll know exactly what's being built, when,
+            and why.
+          </p>
+          <p>
+            We're currently onboarding our first cohort of Mumbai businesses — which means founding
+            clients get closer attention and more flexibility on scope than we'll be able to offer
+            once we scale up.
+          </p>
+          <div className="pt-4 border-t border-border flex items-center gap-3">
+            <div className="h-10 w-10 rounded-full bg-teal/15 grid place-items-center text-teal font-display font-bold">
+              S
+            </div>
+            <div>
+              <div className="font-semibold text-foreground text-sm">Suraj</div>
+              <div className="text-xs text-muted-foreground">Founder, Studio Neko</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -724,79 +791,21 @@ function SeoContent() {
     <section id="about-seo" className="py-24 sm:py-32 border-t border-border/60">
       <div className="mx-auto max-w-4xl px-5 sm:px-8 space-y-6 text-muted-foreground leading-relaxed">
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground">
-          Studio Neko — A Trusted Website Development Company in Mumbai
+          Studio Neko — Website & Software Development, Mumbai
         </h2>
         <p>
-          Studio Neko is a boutique <strong>website development company in Mumbai</strong> that
-          designs, engineers and ships digital products for founders, growing brands and
-          enterprises. As a <strong>custom website development company</strong>, we treat every
-          engagement as a partnership — starting with your business goals, then translating them
-          into fast, reliable and beautifully designed software. From single-page marketing sites to
-          multi-country ecommerce platforms, we are the{" "}
-          <strong>best website development company</strong> to work with when you need craft,
-          clarity and speed under one roof.
+          Studio Neko is a boutique website and software development agency based in Mumbai. We
+          build custom websites, mobile apps, and business tools for founders, small businesses, and
+          growing brands — from restaurant ordering systems to clinic management apps to internal
+          dashboards that replace spreadsheets.
         </p>
-        <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
-          End-to-end Website and Mobile App Development
-        </h3>
         <p>
-          Modern businesses need more than a brochure site. That is why Studio Neko operates as a
-          full <strong>web and mobile app development company</strong>. Our team of designers and
-          engineers delivers pixel-perfect responsive websites, headless CMS builds, and native-
-          feeling mobile experiences on iOS and Android. As a{" "}
-          <strong>mobile app development company</strong> we ship products that feel native, launch
-          fast and scale confidently. Whether you need a{" "}
-          <strong>custom mobile app development company</strong> for a fintech MVP or a
-          <strong> healthcare mobile app development company</strong> that understands compliance,
-          data privacy and patient experience, we bring the engineering rigor your industry demands.
+          We specialize in fast, fixed-price delivery (4–8 weeks), transparent weekly updates, and
+          senior engineering on every project — no juniors hidden behind account managers. Whether
+          you need a WordPress site, a Shopify or custom ecommerce store, a React/React Native app,
+          or custom software, we bring the same craft and clarity to every build.
         </p>
-        <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
-          Ecommerce, WordPress and Custom Software
-        </h3>
-        <p>
-          Selling online? We are an <strong>ecommerce website development company in Mumbai</strong>{" "}
-          specialising in high-conversion storefronts on Shopify, WooCommerce and headless stacks
-          such as Next.js with Stripe or Razorpay. Need editorial flexibility? Our team is a
-          seasoned <strong>WordPress website development company</strong>, building bespoke themes,
-          custom Gutenberg blocks and performant hosting setups. When off-the-shelf solutions no
-          longer fit, we step in as a <strong>custom software development agency</strong> —
-          designing internal tools, dashboards, automation and APIs that replace spreadsheets and
-          save your team hundreds of hours every month.
-        </p>
-        <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
-          Why Studio Neko Is the Best Website Development Company in Mumbai
-        </h3>
-        <p>
-          Mumbai is home to thousands of digital agencies, but very few combine strategic thinking,
-          senior engineering and design taste in one team. We consistently rank among the{" "}
-          <strong>best mobile app development company in Mumbai</strong> shortlists because we ship
-          measurable outcomes — faster load times, higher conversion, cleaner codebases and products
-          that founders are genuinely proud to demo. We work in transparent sprints, share weekly
-          progress and hand over documentation so your team stays in control long after launch.
-        </p>
-        <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
-          A Global Software Development Agency, Rooted in India
-        </h3>
-        <p>
-          While we are proudly based in Mumbai, our clients span continents. We collaborate with
-          startups in Bandra, D2C brands in Delhi and enterprises across Bengaluru, and we are often
-          compared to top <strong>software development agencies in India</strong> and even{" "}
-          <strong>software development agencies in New York</strong> for the quality of our
-          delivery. As a lean <strong>software development agency</strong>, we bring senior talent
-          to every project — no juniors hidden behind account managers. That is what makes us stand
-          out as a <strong>mobile app development company in India</strong> that punches well above
-          its weight.
-        </p>
-        <h3 className="font-display text-2xl font-semibold text-foreground pt-4">
-          Let's build something worth shipping
-        </h3>
-        <p>
-          If you are searching for a reliable <strong>website development company</strong>, a
-          scalable <strong>custom software development agency</strong>, or simply the right partner
-          to bring your product idea to life, Studio Neko is ready. Tell us about your project and
-          we will respond with a clear plan, an honest timeline and a fixed price — usually within
-          one working day.
-        </p>
+        <p>Based in Mumbai, working with businesses across India.</p>
       </div>
     </section>
   );
@@ -814,7 +823,8 @@ function Home() {
         <Process />
         <Work />
         <Pricing />
-        <Testimonials />
+        <Faq />
+        <WhyStudioNeko />
         <Contact />
         <SeoContent />
       </main>
