@@ -28,38 +28,33 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "Website Development Company in Mumbai | Studio Neko — Web & Mobile App Development",
+        title: "Studio Neko | Website & Software Development Agency",
       },
       {
         name: "description",
         content:
-          "Studio Neko is a leading website development company in Mumbai offering custom website, mobile app, ecommerce and software development services for businesses across India and worldwide.",
-      },
-      {
-        name: "keywords",
-        content:
-          "website development company, website development company in mumbai, best website development company in mumbai, ecommerce website development company in mumbai, custom website development company, wordpress website development company, mobile app development company, custom mobile app development company, healthcare mobile app development company, web and mobile app development company, best mobile app development company in mumbai, mobile app development company in india, software development agency, custom software development agency, software development agencies in new york, software development agencies in india",
+          "Studio Neko is a boutique website and software development agency based in Mumbai, building custom websites, mobile apps, and software for businesses across India.",
       },
       { name: "author", content: "Studio Neko" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "geo.region", content: "IN-MH" },
       { name: "geo.placename", content: "Mumbai" },
-      { property: "og:title", content: "Website Development Company in Mumbai | Studio Neko" },
+      { property: "og:title", content: "Website & Software Development Agency | Studio Neko" },
       {
         property: "og:description",
         content:
-          "Custom website development, mobile app development and software solutions from a top Mumbai-based agency. Ecommerce, WordPress, healthcare apps and more.",
+          "Custom website, mobile app, and software development for businesses across India. Based in Mumbai, fixed-price projects, 4–8 week delivery.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
       { property: "og:site_name", content: "Studio Neko" },
       { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Website Development Company in Mumbai | Studio Neko" },
+      { name: "twitter:title", content: "Website & Software Development Agency | Studio Neko" },
       {
         name: "twitter:description",
         content:
-          "Custom website, mobile app and software development from Mumbai. Serving clients in India, New York and worldwide.",
+          "Custom website, mobile app, and software development for businesses across India. Based in Mumbai.",
       },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -71,9 +66,9 @@ export const Route = createFileRoute("/")({
           "@type": "ProfessionalService",
           name: "Studio Neko",
           description:
-            "Website development company in Mumbai offering custom website, mobile app, ecommerce and software development services.",
+            "Boutique website and software development agency based in Mumbai, building custom websites, mobile apps, and business software for clients across India.",
           url: "/",
-          areaServed: ["Mumbai", "India", "New York", "Worldwide"],
+          areaServed: ["Mumbai", "India"],
           address: {
             "@type": "PostalAddress",
             addressLocality: "Mumbai",
@@ -86,7 +81,6 @@ export const Route = createFileRoute("/")({
             "Custom Software Development",
             "Ecommerce Website Development",
             "WordPress Website Development",
-            "Healthcare Mobile App Development",
           ],
         }),
       },
@@ -794,13 +788,13 @@ function SeoContent() {
           Studio Neko — Website & Software Development, Mumbai
         </h2>
         <p>
-          Studio Neko is a boutique website and software development agency based in Mumbai. We
-          build custom websites, mobile apps, and business tools for founders, small businesses, and
-          growing brands — from restaurant ordering systems to clinic management apps to internal
-          dashboards that replace spreadsheets.
+          Studio Neko is a boutique website and software development agency based in Mumbai, working
+          with businesses across India. We build custom websites, mobile apps, and business tools
+          for founders, small businesses, and growing brands — from pharmaceutical manufacturer
+          sites to gym and fitness club platforms to interior design portfolios.
         </p>
         <p>
-          We specialize in fast, fixed-price delivery (4–8 weeks), transparent weekly updates, and
+          We specialize in fast, fixed-price delivery (2–8 weeks), transparent weekly updates, and
           senior engineering on every project — no juniors hidden behind account managers. Whether
           you need a WordPress site, a Shopify or custom ecommerce store, a React/React Native app,
           or custom software, we bring the same craft and clarity to every build.
