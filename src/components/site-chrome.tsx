@@ -205,10 +205,11 @@ export function SiteFooter() {
             © 2026 Studio Neko. All rights reserved. Made with ☕ in Mumbai.
           </p>
           <div className="flex items-center gap-2">
-            {[Linkedin, Twitter, Github, Instagram].map((Icon, i) => (
+            {[Instagram].map((Icon, i) => (
               <a
                 key={i}
-                href="#"
+                href="https://www.instagram.com/studioneko_in/"
+                target="_blank"
                 aria-label="social"
                 className="h-9 w-9 rounded-full border border-border grid place-items-center text-muted-foreground hover:text-teal hover:border-teal/40 transition"
               >
