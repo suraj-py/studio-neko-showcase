@@ -147,7 +147,7 @@ function ContactPage() {
           </div>
           <aside className="lg:col-span-2 space-y-3">
             {[
-              [Mail, "hello@studioneko.in"],
+              [Mail, "hello.studioneko@gmail.com"],
               [Phone, "+91 7208189180"],
               [MapPin, "Mumbai, Maharashtra, India"],
               [MessageCircle, "Available on WhatsApp"],
